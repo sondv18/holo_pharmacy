@@ -16,7 +16,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("HOLO Pharmacy")]
 [assembly: AssemblyProduct("HOLO Pharmacy")]
-[assembly: AssemblyDescription("Phan mem ban hang cuc bo - GPL-3.0-or-later")]
+[assembly: AssemblyDescription("Phan mem quan ly nha thuoc (lo, han dung, don thuoc) - GPL-3.0-or-later")]
 [assembly: AssemblyCopyright("HOLO Pharmacy contributors - GPL-3.0-or-later")]
 [assembly: AssemblyVersion("0.1.1.0")]
 [assembly: AssemblyFileVersion("0.1.1.0")]
