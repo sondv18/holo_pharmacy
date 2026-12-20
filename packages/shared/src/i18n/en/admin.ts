@@ -61,7 +61,9 @@ const en: Record<string, string> = {
   'Dùng để duyệt giảm giá, hủy đơn, vượt hạn mức nợ.': 'Used to approve discounts, voids and exceeding credit limits.',
   'Xóa PIN': 'Remove PIN',
   'bán hàng, thu nợ, mở/kết ca của mình.': 'sell, collect debt, open/close own shift.',
-  'thêm quản lý hàng hóa, kho, báo cáo, duyệt PIN.': 'also manage products, inventory, reports, PIN approvals.',
+  'thêm quản lý thuốc, nhập kho, lô và hạn dùng, báo cáo, duyệt PIN, bán thuốc kiểm soát đặc biệt.':
+    'also manage medicines, receiving, lots and expiry, reports, PIN approvals and sell specially controlled drugs.',
+  'như dược sĩ phụ trách nhưng không bán thuốc kiểm soát đặc biệt.': 'same as the responsible pharmacist but cannot sell specially controlled drugs.',
   'toàn quyền, gồm người dùng, cài đặt, khôi phục dữ liệu.': 'full access, including users, settings and data restore.',
   'Đã đổi mật khẩu': 'Password changed',
   'Đổi mật khẩu của tôi': 'Change my password',

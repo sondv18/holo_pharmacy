@@ -43,8 +43,8 @@ const en: Record<string, string> = {
   'bán lẻ thập phân': 'decimal quantities',
   'Đơn vị cơ bản (tồn kho tính theo đơn vị này)': 'Base unit (stock is counted in this unit)',
   'Tạo mã vạch nội bộ': 'Generate internal barcode',
-  'VD: Lon (cơ bản) · Lốc = 6 Lon · Thùng = 24 Lon. Quét mã vạch thùng sẽ bán 1 thùng và trừ 24 lon trong kho.':
-    'E.g. Can (base) · Pack = 6 Cans · Case = 24 Cans. Scanning the case barcode sells 1 case and deducts 24 cans from stock.',
+  'VD: Viên (cơ bản) · Vỉ = 10 Viên · Hộp = 100 Viên. Quét mã vạch hộp sẽ bán 1 hộp và trừ 100 viên trong kho.':
+    'E.g. Tablet (base) · Strip = 10 Tablets · Box = 100 Tablets. Scanning the box barcode sells 1 box and deducts 100 tablets from stock.',
   'Đã nhập {n} sản phẩm, bỏ qua {skipped} dòng lỗi': 'Imported {n} products, skipped {skipped} invalid rows',
   'Đã nhập {n} sản phẩm': 'Imported {n} products',
   'Nhập sản phẩm từ Excel / CSV': 'Import products from Excel / CSV',

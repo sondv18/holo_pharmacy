@@ -98,7 +98,7 @@ export default function Users() {
               </div>
             )}
             <div className="text-xs text-slate-500 sm:col-span-2">
-              <b>{t('Thu ngân')}</b>: {t('bán hàng, thu nợ, mở/kết ca của mình.')} <b>{t('Quản lý')}</b>: {t('thêm quản lý hàng hóa, kho, báo cáo, duyệt PIN.')} <b>{t('Chủ cửa hàng')}</b>: {t('toàn quyền, gồm người dùng, cài đặt, khôi phục dữ liệu.')}
+              <b>{t('Nhân viên bán thuốc')}</b>: {t('bán hàng, thu nợ, mở/kết ca của mình.')} <b>{t('Dược sĩ phụ trách')}</b>: {t('thêm quản lý thuốc, nhập kho, lô và hạn dùng, báo cáo, duyệt PIN, bán thuốc kiểm soát đặc biệt.')} <b>{t('Quản lý')}</b>: {t('như dược sĩ phụ trách nhưng không bán thuốc kiểm soát đặc biệt.')} <b>{t('Chủ cửa hàng')}</b>: {t('toàn quyền, gồm người dùng, cài đặt, khôi phục dữ liệu.')}
             </div>
             {err && (
               <div className="sm:col-span-2">
