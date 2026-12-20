@@ -186,12 +186,13 @@ const en: Record<string, string> = {
   'Mã vạch {barcode} đã tồn tại': 'Barcode {barcode} already exists',
   'San pham': 'Products',
   'mau-nhap-san-pham': 'product-import-template',
-  'Nước ngọt Cola lon 330ml': 'Cola soft drink can 330ml',
-  'Đồ uống': 'Beverages',
+  'Khẩu trang y tế 4 lớp': '4-ply medical face mask',
+  'Vật tư y tế': 'Medical supplies',
+  'Băng gạc y tế cuộn': 'Medical gauze roll',
+  'Cái': 'Piece',
+  'Hộp': 'Box',
   'Lon': 'Can',
   'Thùng': 'Case',
-  'Dây điện đôi 2x1.5': 'Twin electric wire 2x1.5',
-  'Điện nước': 'Electrical & plumbing',
   'Mét': 'Meter',
 
   // ---- Báo cáo xuất Excel/CSV (tên sheet, cột, tên file)
