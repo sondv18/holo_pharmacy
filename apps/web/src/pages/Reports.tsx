@@ -78,6 +78,15 @@ export default function Reports() {
           )}
         </div>
       )}
+      {/* Khung số liệu luôn có từ lúc vào màn (hướng dẫn ❓ bấm khi đang tải vẫn thấy bước này) */}
+      {kind === 'revenue' && !s && (
+        <div data-tour="reports-stats" className="mb-4 grid grid-cols-2 gap-2 lg:gap-4 lg:grid-cols-4">
+          <Stat label={t('Doanh thu thuần')} value="—" />
+          <Stat label={t('Lãi gộp')} value="—" />
+          <Stat label={t('Bán ghi nợ')} value="—" />
+          <Stat label={t('Đơn hủy')} value="—" />
+        </div>
+      )}
       {kind === 'revenue' && s && (
         <div data-tour="reports-stats" className="mb-4 grid grid-cols-2 gap-2 lg:gap-4 lg:grid-cols-4">
           <Stat label={t('Doanh thu thuần')} value={money(s.netMinor)} sub={t('{orders} đơn · gộp {gross} · giảm {discount}', { orders: s.orders, gross: money(s.grossMinor), discount: money(s.discountMinor) })} />
