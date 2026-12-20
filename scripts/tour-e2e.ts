@@ -12,7 +12,7 @@
 //   node scripts/tour-e2e.ts
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, type Browser, type BrowserContext, type Page } from 'playwright-core';
+import { chromium, type Browser, type BrowserContext, type Page, type Route } from 'playwright-core';
 import { FULL_JOURNEY, TOURS } from '../apps/web/src/onboarding/tours/index.ts';
 import { journeySegments, stepsForDevice, visibleTours } from '../apps/web/src/onboarding/registry.ts';
 
@@ -38,8 +38,10 @@ const sel = (n: string) => `[data-tour="${n}"]`;
 
 async function launch(): Promise<Browser> {
   const b = process.env.PH_E2E_BROWSER ?? 'msedge';
-  if (b === 'msedge' || b === 'chrome') return chromium.launch({ channel: b, headless: true });
-  return chromium.launch({ executablePath: b, headless: true });
+  // Trình duyệt tiếng Việt như máy nhà thuốc: ngày dd/mm, ô giờ 24h
+  const args = ['--lang=vi-VN'];
+  if (b === 'msedge' || b === 'chrome') return chromium.launch({ channel: b, headless: true, args });
+  return chromium.launch({ executablePath: b, headless: true, args });
 }
 
 async function visible(page: Page, names: string[], timeout: number): Promise<boolean> {
@@ -182,6 +184,8 @@ const isNextScreen = (t: string) => /^(Tiếp|Next): .+ →$/.test(t);
 async function driveJourney(page: Page, label: string, tag: string, expected: string[], total = expected.length): Promise<string[]> {
   const visited: string[] = [];
   let shot = 0;
+  let lastTotal = 0;
+  let totalTour = '';
   for (let n = 0; n < 80; n++) {
     const p = await readPop(page);
     if (!p) {
@@ -198,6 +202,12 @@ async function driveJourney(page: Page, label: string, tag: string, expected: st
     }
     const m = /(?:Bước|Step) (\d+)\/(\d+)/.exec(p.progress);
     if (m && Number(m[1]) > Number(m[2])) errors.push(`[${label}] ${tag}: bộ đếm sai "${p.progress}"`);
+    // Tổng "Bước x/y" trong một màn không được tăng dần (chỉ được giảm khi bỏ qua bước có điều kiện)
+    if (m) {
+      if (p.tour === totalTour && Number(m[2]) > lastTotal) errors.push(`[${label}] ${tag}: tổng bước màn ${p.tour} tăng ${lastTotal} → ${m[2]}`);
+      totalTour = p.tour;
+      lastTotal = Number(m[2]);
+    }
     if (isDone(p.next)) {
       await page.locator('.driver-popover-next-btn').click();
       break;
@@ -260,6 +270,12 @@ async function runJourney(page: Page, label: string, viewer: { role: string; per
 
   // 3) ❓ ở màn giữa > "Từ màn này đến hết"
   const mid = segs[Math.min(ids.length - 1, Math.max(1, Math.floor(ids.length / 2)))]!;
+  // Dữ liệu màn tải chậm (máy yếu, mạng LAN): bước tùy chọn chưa vẽ lúc bấm ❓ không được làm lệch bộ đếm / nút "Xong"
+  const slow = async (route: Route) => {
+    await new Promise((r) => setTimeout(r, 1500));
+    await route.continue().catch(() => undefined);
+  };
+  await page.route(SLOW_API, slow);
   await page.goto(BASE + (mid.routes?.[0] ?? '/'));
   const help = page.locator('[data-tour="onb-help"]:visible').first();
   await help.waitFor({ state: 'visible', timeout: 8000 }).catch(() => errors.push(`[${label}] không thấy nút ❓ trên ${mid.routes?.[0]}`));
@@ -271,6 +287,37 @@ async function runJourney(page: Page, label: string, viewer: { role: string; per
     await fromHere.click();
     await driveJourney(page, label, `tu-man-${mid.id}`, ids.slice(ids.indexOf(mid.id)), ids.length);
   }
+  await page.unroute(SLOW_API, slow);
+}
+
+/** API các màn có tour (danh sách, tổng hợp lô, báo cáo, tồn kho, phiếu nhập, cài đặt). */
+const SLOW_API = /\/api\/v1\/(lots|lots\/summary|inventory\/[a-z-]+|products|reports\/[a-z-]+|settings|sales)(\?|$)/;
+
+/** Tour Danh mục thuốc: bấm "Thêm sản phẩm" thật thì đi tiếp vào form, tổng "Bước x/y" không đổi khi form mở. */
+async function openRecord(page: Page, label: string, viewer: { role: string; permissions: string[] }) {
+  if (!visibleTours(TOURS, viewer).some((t) => t.id === 'products')) return;
+  await page.goto(BASE + '/guide');
+  await page.locator('[data-guide-tour="products"] button').click();
+  let p = await readPop(page);
+  for (let i = 0; i < 6 && p && p.step !== 'products:3'; i++) {
+    await clickAndWaitChange(page, '.driver-popover-next-btn', p.step);
+    p = await readPop(page);
+  }
+  if (p?.step !== 'products:3') {
+    errors.push(`[${label}] mở bản ghi: không tới bước "Thêm thuốc" (đang ở "${p?.step}")`);
+    return;
+  }
+  const before = /(?:Bước|Step) \d+\/(\d+)/.exec(p.progress)?.[1];
+  await page.locator('[data-tour="products-add"]:visible').first().click();
+  await page.waitForFunction((x) => document.querySelector('.driver-popover')?.getAttribute('data-tour-step') !== x, p.step, { timeout: 15000 }).catch(() => {});
+  const q = await readPop(page);
+  const after = q ? /(?:Bước|Step) \d+\/(\d+)/.exec(q.progress)?.[1] : undefined;
+  if (q?.step !== 'products:4') errors.push(`[${label}] mở bản ghi: sau khi mở form được "${q?.step}", mong "products:4"`);
+  else if (before !== after) errors.push(`[${label}] mở bản ghi: tổng bước đổi ${before} → ${after} khi form mở`);
+  else console.log(`  ${label} mở form thêm thuốc: tổng bước giữ ${after} (${q.progress})`);
+  if (SHOTS && q) await page.screenshot({ path: path.join(SHOTS, `${label}-mo-form-thuoc.png`) });
+  await page.locator('.driver-popover-close-btn').click().catch(() => {});
+  await page.keyboard.press('Escape').catch(() => {});
 }
 
 const browser = await launch();
@@ -278,7 +325,7 @@ try {
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   for (const acc of accounts) {
     for (const vp of VIEWPORTS) {
-      const ctx = await browser.newContext({ ...vp.opts, locale: 'vi-VN' });
+      const ctx = await browser.newContext({ ...vp.opts, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh' });
       const me = await login(ctx, acc.user, acc.pass);
       await quietOnboarding(ctx, me.store.id, me.user.id);
       const page = await ctx.newPage();
@@ -288,6 +335,7 @@ try {
       await checkSelectors(page, label, me, vp.desktop);
       await runTours(page, label, me);
       await runJourney(page, label, me, vp.desktop);
+      await openRecord(page, label, me);
       await ctx.close();
     }
   }
