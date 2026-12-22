@@ -168,6 +168,23 @@ const en: Record<string, string> = {
     'Choose 80 mm or 58 mm paper. Turn on silent printing to print straight to the default printer without a dialog.',
   'In lại hóa đơn đã bán': 'Reprint a past receipt',
   'Bấm vào một đơn để xem chi tiết và in lại. Ở màn bán thuốc, F10 in lại đơn vừa bán.': 'Click an order to see details and reprint. On the sales screen, F10 reprints the last sale.',
+  // Tour: Khách hàng
+  'Khách hàng và công nợ': 'Customers and debts',
+  'Khách hàng': 'Customers',
+  'Tìm khách, xem sổ công nợ và lịch sử mua, thu nợ, thêm khách mới.':
+    'Find customers, view the debt ledger and purchase history, collect debts, add new customers.',
+  'Tìm khách': 'Find a customer',
+  'Gõ tên, số điện thoại hoặc mã khách (không cần dấu). Đánh dấu "Chỉ khách đang nợ" để xem ai còn nợ.':
+    'Type a name, phone number or customer code (accents optional). Tick "Only customers with debt" to see who still owes.',
+  'Thêm khách': 'Add customer',
+  'Danh sách khách': 'Customer list',
+  'Mỗi dòng có nhóm giá, hạn mức nợ và số đang nợ. Bấm một khách để xem chi tiết; hướng dẫn tự đi tiếp khi chi tiết mở ra.':
+    'Each row shows the price group, credit limit and current debt. Click a customer to see details; the guide moves on when they open.',
+  'Sổ công nợ và thu nợ': 'Debt ledger and collection',
+  'Số đang nợ, hạn mức, sổ công nợ từng lần phát sinh và lịch sử mua hàng. Khách trả nợ thì bấm "Thu nợ" và in phiếu thu.':
+    'Current debt, credit limit, every ledger entry and the purchase history. When the customer pays, click "Collect debt" and print the receipt.',
+  'Tên, số điện thoại, địa chỉ, nhóm giá (lẻ hoặc sỉ, như phòng khám, nhà thuốc mua lại); quản lý đặt được hạn mức nợ và nợ đầu kỳ.':
+    'Name, phone, address, price group (retail or wholesale, such as clinics or pharmacies buying to resell); managers can set a credit limit and opening debt.',
   // Hành trình
   'Hướng dẫn đầy đủ': 'Complete walkthrough',
   'Đi lần lượt qua các màn chính, từ cài đặt nhà thuốc, nhập thuốc theo lô tới bán thuốc và xem báo cáo.':

@@ -110,7 +110,7 @@ describe('Registry: lọc theo vai trò / quyền / màn', () => {
   const ids = (v: Viewer) => visibleTours(TOURS, v).map((t) => t.id);
 
   it('nhân viên bán thuốc chỉ thấy tour màn mình được dùng', () => {
-    expect(ids(viewer('cashier')).sort()).toEqual(['lots', 'sales', 'welcome'].sort());
+    expect(ids(viewer('cashier')).sort()).toEqual(['customers', 'lots', 'sales', 'welcome'].sort());
   });
   for (const role of ['manager', 'pharmacist'] as const) {
     it(`${role} không thấy tour cần quyền cài đặt`, () => {
@@ -139,6 +139,7 @@ describe('Registry: lọc theo vai trò / quyền / màn', () => {
   });
   it('nút ❓: tour của màn hiện tại, đã lọc quyền, không gồm What\'s New', () => {
     expect(toursForRoute(TOURS, '/pos', viewer('cashier')).map((t) => t.id)).toEqual(['sales']);
+    expect(toursForRoute(TOURS, '/customers', viewer('cashier')).map((t) => t.id)).toEqual(['customers']);
     expect(toursForRoute(TOURS, '/products', viewer('cashier'))).toEqual([]);
     expect(toursForRoute(TOURS, '/products', viewer('admin')).map((t) => t.id)).toEqual(['products']);
     expect(toursForRoute(TOURS, '/inventory', viewer('manager')).map((t) => t.id)).toEqual(['inventory']);
@@ -162,10 +163,10 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
   const tour = (id: string) => TOURS.find((x) => x.id === id)!;
 
   it('thứ tự nghiệp vụ; màn không có quyền bị bỏ qua', () => {
-    expect(ids(viewer('admin'))).toEqual(['welcome', 'store-info', 'products', 'inventory', 'lots', 'sales', 'reports']);
-    expect(ids(viewer('manager'))).toEqual(['welcome', 'products', 'inventory', 'lots', 'sales', 'reports']);
-    expect(ids(viewer('pharmacist'))).toEqual(['welcome', 'products', 'inventory', 'lots', 'sales', 'reports']);
-    expect(ids(viewer('cashier'))).toEqual(['welcome', 'lots', 'sales']);
+    expect(ids(viewer('admin'))).toEqual(['welcome', 'store-info', 'products', 'inventory', 'lots', 'sales', 'customers', 'reports']);
+    expect(ids(viewer('manager'))).toEqual(['welcome', 'products', 'inventory', 'lots', 'sales', 'customers', 'reports']);
+    expect(ids(viewer('pharmacist'))).toEqual(['welcome', 'products', 'inventory', 'lots', 'sales', 'customers', 'reports']);
+    expect(ids(viewer('cashier'))).toEqual(['welcome', 'lots', 'sales', 'customers']);
     expect(journeySegments({ id: 'x', title: '', summary: '', tourIds: ['khong-co', 'sales'] }, TOURS, viewer('cashier')).map((x) => x.id)).toEqual(['sales']);
   });
 
@@ -186,7 +187,7 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
     expect(segmentForRoute(segs, '/lots')).toBe(4);
     expect(segmentForRoute(segs, '/pos')).toBe(5);
     expect(segmentForRoute(segs, '/')).toBe(0);
-    expect(segmentForRoute(segs, '/customers')).toBe(-1);
+    expect(segmentForRoute(segs, '/customers')).toBe(6);
     // đang ở /inventory: bỏ các bước của /receipts trong cùng màn
     const inv = tour('inventory');
     const steps = stepsForDevice(inv, true);
