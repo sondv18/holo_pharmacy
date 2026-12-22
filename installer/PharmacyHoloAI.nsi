@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Pharmacy - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.1.2 /DSRCDIR=..\release\PharmacyHoloAI /DOUTFILE=..\release\PharmacyHoloAI-0.1.2-Setup.exe PharmacyHoloAI.nsi
+; Build: makensis /DVERSION=0.1.3 /DSRCDIR=..\release\PharmacyHoloAI /DOUTFILE=..\release\PharmacyHoloAI-0.1.3-Setup.exe PharmacyHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user
