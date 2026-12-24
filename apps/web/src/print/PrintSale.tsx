@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { buildVietQr } from '@pharmacy/shared';
 import { api } from '../lib/api.ts';
 import { dt, money, qty, methodLabel } from '../lib/format.ts';
-import { t } from '../lib/i18n.ts';
+import { t, viDates } from '../lib/i18n.ts';
 import { QrImage } from '../components/QrImage.tsx';
 import { Line, PrintShell } from './PrintShell.tsx';
 
@@ -32,7 +32,7 @@ export default function PrintSale() {
             )}
             {d.prescription && (
               <div>
-                {t('Đơn thuốc: {code}', { code: d.prescription.rxCode ?? '' })} · {d.prescription.prescriberName} · {d.prescription.issuedDate}
+                {t('Đơn thuốc: {code}', { code: d.prescription.rxCode ?? '' })} · {d.prescription.prescriberName} · {viDates(d.prescription.issuedDate)}
                 <br />
                 {t('Người bệnh: {name}', { name: d.prescription.patientName })}
               </div>

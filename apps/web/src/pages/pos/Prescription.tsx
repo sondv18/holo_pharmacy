@@ -6,7 +6,7 @@ import type { DraftDto, DraftItemDto } from '@pharmacy/shared';
 import { api, errMsg } from '../../lib/api.ts';
 import { qty } from '../../lib/format.ts';
 import { todayIso } from '../../lib/format.ts';
-import { t } from '../../lib/i18n.ts';
+import { t, viDates } from '../../lib/i18n.ts';
 import { Alert, Badge, Button, Field, Input, Modal, Textarea } from '../../components/ui.tsx';
 
 /** Nhãn thuốc và lô dự kiến xuất cho một dòng hàng. */
@@ -52,7 +52,7 @@ export function PrescriptionBox({ draft, onOpen }: { draft: DraftDto; onOpen: ()
           {[rx.rxCode, rx.prescriberName, rx.facility].filter(Boolean).join(' · ')}
           <br />
           {t('Người bệnh')}: {rx.patientName}
-          {rx.patientBirthYear ? ` (${rx.patientBirthYear})` : ''} · {t('Ngày kê')}: {rx.issuedDate}
+          {rx.patientBirthYear ? ` (${rx.patientBirthYear})` : ''} · {t('Ngày kê')}: {viDates(rx.issuedDate)}
         </div>
       ) : (
         <div className="mt-1 text-xs text-amber-800">{t('Đơn có thuốc kê đơn: cần nhập thông tin đơn thuốc trước khi thanh toán.')}</div>
