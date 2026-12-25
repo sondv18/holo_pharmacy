@@ -1,6 +1,6 @@
 {
   "name": "pharmacy-holoai",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "type": "module",
   "description": "HOLO Pharmacy - phần mềm quản lý nhà thuốc (lô, hạn dùng, đơn thuốc): chạy trên 1 máy Windows hoặc trên máy chủ (VPS)",
