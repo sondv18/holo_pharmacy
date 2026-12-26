@@ -18,8 +18,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("HOLO Pharmacy")]
 [assembly: AssemblyDescription("Phan mem quan ly nha thuoc (lo, han dung, don thuoc) - GPL-3.0-or-later")]
 [assembly: AssemblyCopyright("HOLO Pharmacy contributors - GPL-3.0-or-later")]
-[assembly: AssemblyVersion("0.1.6.0")]
-[assembly: AssemblyFileVersion("0.1.6.0")]
+[assembly: AssemblyVersion("0.1.7.0")]
+[assembly: AssemblyFileVersion("0.1.7.0")]
 
 namespace PharmacyHoloAI
 {
